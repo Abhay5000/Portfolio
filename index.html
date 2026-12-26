@@ -66,7 +66,7 @@ h1.hero-title .l3{-webkit-text-stroke:2px var(--fg);color:var(--bg);}
 .section-title{font-size:clamp(2.2rem,5vw,3.6rem);}
 .section-note{color:var(--fg-dim);font-size:0.9rem;max-width:280px;}
 .cuts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;}
-.cuts-grid.vertical{grid-template-columns:repeat(3,minmax(0,320px));justify-content:center;margin-top:1.4rem;}
+.cuts-grid.vertical{grid-template-columns:repeat(3,minmax(0,320px));justify-content:center;}
 .cut-card{background:var(--bg-alt);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:transform 0.25s ease,border-color 0.25s ease;}
 .cut-card:hover{transform:translateY(-6px);border-color:var(--cyan);}
 .cut-video{position:relative;width:100%;padding-top:56.25%;background:#000;cursor:pointer;overflow:hidden;}
@@ -149,7 +149,8 @@ footer{background:#000;padding:6rem 6vw 3rem;text-align:center;}
   <nav>
     <ul>
       <li><a href="#reel">Reel</a></li>
-      <li><a href="#cuts">Cuts</a></li>
+      <li><a href="#cuts">Long Form</a></li>
+      <li><a href="#shorts">Short Form</a></li>
       <li><a href="#toolkit">Toolkit</a></li>
       <li><a href="#credits">Credits</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -163,7 +164,7 @@ footer{background:#000;padding:6rem 6vw 3rem;text-align:center;}
   <h1 class="hero-title display">CUTS THAT<br><span class="l2">HOLD</span> THE<br><span class="l3">ATTENTION.</span></h1>
   <p class="hero-sub">Video editor cutting reels, brand films and short-form content for people who'd rather lose a scene than lose the viewer. Premiere, Resolve, After Effects — whatever the footage needs.</p>
   <div class="hero-cta">
-    <a href="#cuts" class="btn btn-fill">▸ Watch Selected Cuts</a>
+    <a href="#cuts" class="btn btn-fill">▸ Watch My Work</a>
     <a href="#contact" class="btn btn-ghost">Book a Call</a>
   </div>
   <div class="timeline-strip">
@@ -181,9 +182,9 @@ footer{background:#000;padding:6rem 6vw 3rem;text-align:center;}
   <div class="section-head">
     <div>
       <div class="section-eyebrow">01 — Portfolio</div>
-      <h2 class="section-title display">Selected Cuts</h2>
+      <h2 class="section-title display">Long Form</h2>
     </div>
-    <p class="section-note">A handful of recent edits — swap these thumbnails and links for your own project exports.</p>
+    <p class="section-note">Explainers, talking-head videos and podcasts in 16:9.</p>
   </div>
 
   <!-- 16:9 videos -->
@@ -211,7 +212,18 @@ footer{background:#000;padding:6rem 6vw 3rem;text-align:center;}
     </div>
   </div>
 
-  <!-- 9:16 videos -->
+</section>
+
+<div class="filmstrip"></div>
+
+<section id="shorts">
+  <div class="section-head">
+    <div>
+      <div class="section-eyebrow">02 — Portfolio</div>
+      <h2 class="section-title display">Short Form</h2>
+    </div>
+    <p class="section-note">Vertical edits in 9:16.</p>
+  </div>
   <div class="cuts-grid vertical">
     <div class="cut-card">
       <div class="cut-video" data-id="1ti8R6UZbSujqchwVQ6qTCRGhYXZZI-Ph">
@@ -246,7 +258,7 @@ footer{background:#000;padding:6rem 6vw 3rem;text-align:center;}
 <section id="toolkit">
   <div class="section-head">
     <div>
-      <div class="section-eyebrow">02 — Skillset</div>
+      <div class="section-eyebrow">03 — Skillset</div>
       <h2 class="section-title display">Toolkit</h2>
     </div>
     <p class="section-note">Levels shown as waveforms, not percentages that mean nothing to a client.</p>
@@ -279,7 +291,7 @@ footer{background:#000;padding:6rem 6vw 3rem;text-align:center;}
 <section id="credits">
   <div class="about-wrap">
     <div>
-      <div class="section-eyebrow">03 — About</div>
+      <div class="section-eyebrow">04 — About</div>
       <h2 class="section-title display" style="margin-bottom:1.6rem;">Credits</h2>
       <p>1.5+ years in the timeline, cutting talking-head content, SaaS explainers, podcasts and brand shorts — and lately, blending traditional editing with Gen AI tools to build things that weren't shot on a camera at all. My job is simple: find the version of the footage that people actually watch till the end.</p>
       <p>Replace this paragraph with your real story — where you started, the kind of work you love cutting, and what a client can expect when they hand you their raw footage.</p>
