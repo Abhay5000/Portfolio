@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Abhay Swami — Video Editor</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+<meta name="description" content="Video editor and motion graphics portfolio of Abhay Swami.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abhay Swami — Video Editor">
+<meta property="og:description" content="Long form and short form video edits, motion graphics and Gen AI work.">
+<meta property="og:url" content="https://abhay5000.github.io/Portfolio/">
+<meta property="og:image" content="https://lh3.googleusercontent.com/d/1eTk5mVafZK3c6ZXEprd849eofH6w3daW=w1200">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -30,7 +37,13 @@ nav a{font-size:0.85rem;text-transform:uppercase;letter-spacing:0.08em;color:var
 nav a:hover,nav a:focus-visible{color:var(--cyan);}
 #tc-readout{font-size:0.78rem;color:var(--fg-dim);}
 #tc-readout b{color:var(--amber);font-weight:500;}
-@media (max-width:760px){nav ul{display:none;}}
+#menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--fg);font-size:1.2rem;padding:4px 10px;border-radius:4px;cursor:pointer;}
+@media (max-width:760px){
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:1.2rem;padding:1.2rem 6vw;background:var(--bg-alt);}
+  nav ul.open{display:flex;}
+  #menu-btn{display:block;order:3;}
+}
+.cut-video[data-id]:focus-visible{outline:3px solid var(--cyan);outline-offset:-3px;}
 section{padding:9rem 6vw 6rem;position:relative;}
 .filmstrip{height:26px;width:100%;background-image:radial-gradient(circle,var(--bg) 4px,transparent 4.5px),radial-gradient(circle,var(--bg) 4px,transparent 4.5px);background-size:34px 26px;background-position:0 0,17px 0;background-color:var(--bg-alt);}
 
@@ -70,7 +83,9 @@ h1.hero-title .l3{-webkit-text-stroke:2px var(--fg);color:var(--bg);}
 .cut-card{background:var(--bg-alt);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:transform 0.25s ease,border-color 0.25s ease;}
 .cut-card:hover{transform:translateY(-6px);border-color:var(--cyan);}
 .cut-video{position:relative;width:100%;padding-top:56.25%;background:#000;cursor:pointer;overflow:hidden;}
-.vertical .cut-video{padding-top:177.78%;} /* 9:16 */
+.vertical .cut-video,.reel .cut-video{padding-top:177.78%;} /* 9:16 */
+.mixed{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;align-items:start;}
+.col{display:flex;flex-direction:column;gap:1.4rem;}
 .cut-video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 0.3s ease,filter 0.3s ease;}
 .cut-card:hover img{transform:scale(1.05);filter:brightness(0.65);}
 .play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(11,11,16,0.55);backdrop-filter:blur(2px);display:flex;align-items:center;justify-content:center;z-index:3;border:1px solid rgba(245,241,232,0.45);transition:background 0.2s,transform 0.2s;}
@@ -88,7 +103,12 @@ h1.hero-title .l3{-webkit-text-stroke:2px var(--fg);color:var(--bg);}
   .cuts-grid.vertical{grid-template-columns:minmax(0,320px);justify-content:center;}
 }
 
-#cuts,#shorts{padding:6rem 16px 4rem;} /* left-right margin */
+#cuts,#shorts{padding:6rem 4vw 4rem;} /* left-right margin */
+
+@media (min-width:901px){
+  .mixed{display:grid;}
+  #cuts>.cuts-grid,#shorts,#shorts + .filmstrip,#cuts + .filmstrip,nav li.short-link{display:none;}
+}
 
 /* Toolkit */
 #toolkit{background:var(--bg-alt);}
@@ -107,8 +127,10 @@ h1.hero-title .l3{-webkit-text-stroke:2px var(--fg);color:var(--bg);}
 .genai-group{margin-bottom:1.4rem;}
 .genai-group:last-child{margin-bottom:0;}
 .genai-label{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--cyan);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.7rem;}
-.genai-group:nth-child(2) .genai-label{color:var(--pink);}
-.genai-group:nth-child(3) .genai-label{color:var(--amber);}
+.genai-group:nth-child(3) .genai-label{color:var(--pink);}
+.genai-group:nth-child(4) .genai-label{color:var(--amber);}
+.genai-group:nth-child(5) .genai-label{color:#a98cff;}
+.genai-group:nth-child(6) .genai-label{color:#5ee6a0;}
 .chip-row{display:flex;flex-wrap:wrap;gap:0.6rem;}
 .chip{font-size:0.82rem;padding:0.5rem 1rem;border-radius:100px;border:1px solid var(--line);color:var(--fg-dim);background:var(--bg);transition:border-color 0.2s,color 0.2s;}
 .chip:hover{border-color:var(--fg);color:var(--fg);}
@@ -148,11 +170,12 @@ footer{background:#000;padding:6rem 6vw 3rem;text-align:center;}
 
 <header>
   <div class="logo">ABHAY<span>_</span>SWAMI</div>
+  <button id="menu-btn" aria-label="Menu" aria-expanded="false">☰</button>
   <nav>
     <ul>
       <li><a href="#reel">Reel</a></li>
       <li><a href="#cuts">Long Form</a></li>
-      <li><a href="#shorts">Short Form</a></li>
+      <li class="short-link"><a href="#shorts">Short Form</a></li>
       <li><a href="#toolkit">Toolkit</a></li>
       <li><a href="#credits">Credits</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -162,12 +185,12 @@ footer{background:#000;padding:6rem 6vw 3rem;text-align:center;}
 </header>
 
 <section id="reel">
-  <div class="eyebrow-tc mono"><span class="dot"></span>NOW PLAYING — SHOWREEL 2026</div>
+  <div class="eyebrow-tc mono"><span class="dot"></span>VIDEO EDITOR PORTFOLIO — 2026</div>
   <h1 class="hero-title display">CUTS THAT<br><span class="l2">HOLD</span> THE<br><span class="l3">ATTENTION.</span></h1>
-  <p class="hero-sub">Video editor cutting reels, brand films and short-form content for people who'd rather lose a scene than lose the viewer. Premiere, Resolve, After Effects — whatever the footage needs.</p>
+  <p class="hero-sub">Video editor cutting reels, brand films and short-form content for people who'd rather lose a scene than lose the viewer. Premiere, After Effects — whatever the footage needs.</p>
   <div class="hero-cta">
     <a href="#cuts" class="btn btn-fill">▸ Watch My Work</a>
-    <a href="#contact" class="btn btn-ghost">Book a Call</a>
+    <a href="mailto:abhayswami5000@gmail.com" class="btn btn-ghost">Email Me</a>
   </div>
   <div class="timeline-strip">
     <div class="timeline-labels mono"><span>00:00:00</span><span>Sequence 01 — Full Timeline</span><span>00:03:45</span></div>
@@ -188,6 +211,8 @@ footer{background:#000;padding:6rem 6vw 3rem;text-align:center;}
     </div>
     <p class="section-note">Explainers, talking-head videos and podcasts in 16:9.</p>
   </div>
+
+  <div class="mixed"><div class="col"></div><div class="col"></div><div class="col"></div></div>
 
   <!-- 16:9 videos -->
   <div class="cuts-grid">
@@ -236,6 +261,7 @@ footer{background:#000;padding:6rem 6vw 3rem;text-align:center;}
     </div>
     <div class="cut-card">
       <div class="cut-video t-cyan2" data-id="17EERsvVamqaZpWd_9vW1elTUlmBW4Mrk">
+        <img src="https://drive.google.com/thumbnail?id=17EERsvVamqaZpWd_9vW1elTUlmBW4Mrk&sz=w1000" alt="Brand Awareness Short thumbnail" referrerpolicy="no-referrer" loading="lazy" onerror="this.remove()">
         <span class="badge mono">05</span><span class="play-btn"></span>
       </div>
       <div class="cut-body"><div class="cut-cat">Brand Film</div><div class="cut-name">Brand Awareness Short</div></div>
@@ -272,18 +298,26 @@ footer{background:#000;padding:6rem 6vw 3rem;text-align:center;}
     <div class="tool-row active"><div class="tool-top"><span>Gen AI</span><span class="pct">ADVANCED</span></div><div class="wave" data-level="14"></div></div>
   </div>
   <div class="genai-block">
-    <div class="genai-head">Gen AI Stack <b>— the tools behind the AI Short Film &amp; beyond</b></div>
-    <div class="genai-group">
-      <div class="genai-label">Aggregators</div>
-      <div class="chip-row"><span class="chip">Higgsfield</span><span class="chip">Magnific AI</span></div>
-    </div>
+    <div class="genai-head">Gen AI Stack <b>— the tools I create with</b></div>
     <div class="genai-group">
       <div class="genai-label">Video Gen</div>
-      <div class="chip-row"><span class="chip">Seedance 2</span><span class="chip">Kling 3</span><span class="chip">Wan 2.5</span></div>
+      <div class="chip-row"><span class="chip">Kling 4.5</span><span class="chip">Seedance 2.6</span><span class="chip">Omni Flash</span><span class="chip">Meta Muse 2</span><span class="chip">Happy Wan</span><span class="chip">&amp; more</span></div>
     </div>
     <div class="genai-group">
       <div class="genai-label">Image Gen</div>
-      <div class="chip-row"><span class="chip">Seedream 5</span><span class="chip">Seol Cinema</span><span class="chip">Nano Banana</span><span class="chip">GPT Img 4</span><span class="chip">Soul Studio 2</span></div>
+      <div class="chip-row"><span class="chip">GPT 2.6</span><span class="chip">Nano Banana 3</span><span class="chip">Soul Cinema</span><span class="chip">Kling 4 Image</span><span class="chip">Seedream 5.5</span><span class="chip">&amp; more</span></div>
+    </div>
+    <div class="genai-group">
+      <div class="genai-label">AI Avatar Gen</div>
+      <div class="chip-row"><span class="chip">HeyGen V6</span></div>
+    </div>
+    <div class="genai-group">
+      <div class="genai-label">Voiceover / Music</div>
+      <div class="chip-row"><span class="chip">ElevenLabs</span><span class="chip">Suno AI</span></div>
+    </div>
+    <div class="genai-group">
+      <div class="genai-label">Aggregators</div>
+      <div class="chip-row"><span class="chip">Higgsfield</span><span class="chip">Magnific Spaces</span><span class="chip">OpenArt</span><span class="chip">&amp; more</span></div>
     </div>
   </div>
 </section>
@@ -295,13 +329,12 @@ footer{background:#000;padding:6rem 6vw 3rem;text-align:center;}
     <div>
       <div class="section-eyebrow">04 — About</div>
       <h2 class="section-title display" style="margin-bottom:1.6rem;">Credits</h2>
-      <p>1.5+ years in the timeline, cutting talking-head content, SaaS explainers, podcasts and brand shorts — and lately, blending traditional editing with Gen AI tools to build things that weren't shot on a camera at all. My job is simple: find the version of the footage that people actually watch till the end.</p>
-      <p>Replace this paragraph with your real story — where you started, the kind of work you love cutting, and what a client can expect when they hand you their raw footage.</p>
+      <p>I'm Abhay, a video editor and motion graphics designer at NetMaxims, with a B.Tech in Computer Science. I cut talking-head content, SaaS explainers, podcasts and brand shorts, and blend traditional editing with Gen AI tools. My job is simple: find the version of the footage that people actually watch till the end.</p>
     </div>
     <div class="stat-list mono">
       <div><b>1.5 yr+</b><span>Behind the Timeline</span></div>
-      <div><b>5</b><span>Gen AI Tool Categories</span></div>
-      <div><b>∞</b><span>Renders Waited On</span></div>
+      <div><b>Multiple</b><span>Gen AI Tools</span></div>
+      <div><b>15+</b><span>Clients Served</span></div>
     </div>
   </div>
 </section>
@@ -311,9 +344,9 @@ footer{background:#000;padding:6rem 6vw 3rem;text-align:center;}
   <p class="roll-sub">Got footage that needs a story? Send it over.</p>
   <div class="contact-row">
     <a href="mailto:abhayswami5000@gmail.com">abhayswami5000@gmail.com</a>
-    <a href="https://www.linkedin.com/in/abhay-swami-8484971b7/?isSelfProfile=true">LinkedIn</a>
+    <a href="https://www.linkedin.com/in/abhay-swami-8484971b7/">LinkedIn</a>
   </div>
-  <div class="fine">© 2026 ABHAY SWAMI — EDITED &amp; GRADED IN DELHI, IN.</div>
+  <div class="fine">© 2026 ABHAY SWAMI — EDITED &amp; GRADED IN FARIDABAD, IN.</div>
 </footer>
 
 <script>
@@ -345,11 +378,38 @@ footer{background:#000;padding:6rem 6vw 3rem;text-align:center;}
   document.addEventListener('scroll',onScroll,{passive:true});
   onScroll();
 
+  // PC: mixed layout, phone: alag sections
+  const longGrid=document.querySelector('#cuts>.cuts-grid');
+  const shortGrid=document.querySelector('.cuts-grid.vertical');
+  const longs=[...longGrid.children], shorts=[...shortGrid.children];
+  shorts.forEach(c=>c.classList.add('reel'));
+  longs.concat(shorts).forEach(c=>{
+    c.querySelector('.badge').textContent+=c.classList.contains('reel')?' Reel':' Long form';
+  });
+  const cols=document.querySelectorAll('.mixed .col');
+  const title=document.querySelector('#cuts .section-title');
+  const note=document.querySelector('#cuts .section-note');
+  const navLink=document.querySelector('nav a[href="#cuts"]');
+  const wide=window.matchMedia('(min-width:901px)');
+  function arrange(){
+    if(wide.matches){
+      [[longs[0],shorts[0]],[shorts[1],longs[1]],[longs[2],shorts[2]]].forEach((pair,i)=>cols[i].append(...pair));
+    }else{
+      longGrid.append(...longs);
+      shortGrid.append(...shorts);
+    }
+    title.textContent=wide.matches?'Selected Work':'Long Form';
+    navLink.textContent=wide.matches?'Work':'Long Form';
+    note.textContent=wide.matches?'Long form videos and reels.':'Explainers, talking-head videos and podcasts in 16:9.';
+  }
+  wide.addEventListener('change',arrange);
+  arrange();
+
   const modal=document.getElementById('video-modal');
   const modalInner=document.querySelector('.modal-inner');
   const modalIframe=document.getElementById('modal-iframe');
   function openModal(el){
-    modalInner.classList.toggle('vertical',!!el.closest('.cuts-grid.vertical'));
+    modalInner.classList.toggle('vertical',!!el.closest('.reel'));
     modalIframe.src='https://drive.google.com/file/d/'+el.dataset.id+'/preview';
     modal.classList.add('open');
     document.body.style.overflow='hidden';
@@ -359,7 +419,17 @@ footer{background:#000;padding:6rem 6vw 3rem;text-align:center;}
     modalIframe.src='';
     document.body.style.overflow='';
   }
-  document.querySelectorAll('.cut-video[data-id]').forEach(el=>el.addEventListener('click',()=>openModal(el)));
+  document.querySelectorAll('.cut-video[data-id]').forEach(el=>{
+    el.tabIndex=0;
+    el.setAttribute('role','button');
+    el.setAttribute('aria-label','Play '+el.parentElement.querySelector('.cut-name').textContent);
+    el.addEventListener('click',()=>openModal(el));
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openModal(el);}});
+  });
+  const menuBtn=document.getElementById('menu-btn');
+  const menu=document.querySelector('nav ul');
+  menuBtn.addEventListener('click',()=>menuBtn.setAttribute('aria-expanded',menu.classList.toggle('open')));
+  menu.addEventListener('click',()=>{menu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');});
   document.getElementById('modal-close').addEventListener('click',closeModal);
   modal.addEventListener('click',e=>{if(e.target===modal) closeModal();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape') closeModal();});
